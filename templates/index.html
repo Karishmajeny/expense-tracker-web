@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>💸 Expense Tracker</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#cfe9ff,#ffd6ec,#e5d6ff);
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:15px;
+width:450px;
+margin:auto;
+box-shadow:0px 6px 20px rgba(0,0,0,0.2);
+}
+
+input,select{
+padding:10px;
+margin:8px;
+border-radius:8px;
+border:1px solid #ccc;
+width:80%;
+}
+
+button{
+background:#6a5acd;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#483d8b;
+}
+
+.category-box{
+background:#f7f7ff;
+padding:10px;
+margin:10px;
+border-radius:10px;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💸 Weekly Expense Tracker</h1>
+
+<h3>➕ Add Expense</h3>
+
+<form method="POST">
+
+<input type="number" name="amount" placeholder="💰 Amount" required>
+
+<select name="category">
+<option value="Food">🍔 Food</option>
+<option value="Travel">🚕 Travel</option>
+<option value="Shopping">🛍 Shopping</option>
+<option value="Other">📦 Other</option>
+</select>
+
+<button type="submit">Add Expense</button>
+
+</form>
+
+<hr>
+
+<h3>⚙ Set Weekly Limit</h3>
+
+<form method="POST">
+
+<select name="limit_category">
+<option value="Food">🍔 Food</option>
+<option value="Travel">🚕 Travel</option>
+<option value="Shopping">🛍 Shopping</option>
+<option value="Other">📦 Other</option>
+</select>
+
+<input type="number" name="limit_amount" placeholder="Set limit" required>
+
+<button name="set_limit">Update Limit</button>
+
+</form>
+
+<hr>
+
+<h3>📊 Category Tracking</h3>
+
+{% for cat in limits %}
+
+<div class="category-box">
+
+<b>{{cat}}</b>  
+Limit: ₹{{limits[cat]}}  
+Spent: ₹{{totals[cat]}}
+
+{% if cat in warnings %}
+<p class="warning">⚠ {{warnings[cat]}}</p>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<h2>💰 Total Spent: ₹{{total}}</h2>
+
+</div>
+
+</body>
+
+</html>
